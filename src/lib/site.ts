@@ -35,3 +35,15 @@ export function openingDay(now: Date) {
     now.getHours() * 60 + now.getMinutes() < toMinutes(night[1])
   return late ? yesterday : day
 }
+
+// Closing time ("2:00") if the bar is open at `now` (Madrid wall clock), else null.
+export function closesAt(now: Date) {
+  const day = openingDay(now)
+  const time = hours.find((h) => (h.days as readonly number[]).includes(day))?.time
+  if (!time) return null
+  // openingDay already moved us to last night, before its close.
+  if (day !== now.getDay()) return time[1]
+  const [opens, closes] = time.map(toMinutes)
+  const mins = now.getHours() * 60 + now.getMinutes()
+  return mins >= opens && (closes < opens || mins < closes) ? time[1] : null
+}

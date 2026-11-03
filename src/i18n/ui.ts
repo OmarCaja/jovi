@@ -30,6 +30,9 @@ export const ui = {
     "nav.skip": "Saltar al contenido",
     "newTab": "(se abre en otra pestaña)",
     "photoCredit": "Foto",
+    "credit.with": "Desarrollado con",
+    "credit.love": "amor",
+    "credit.by": "por",
 
     "cta.menu": "Ver la carta",
     "cta.directions": "Cómo llegar",
@@ -37,6 +40,9 @@ export const ui = {
     "instagram": "Instagram de Taberna Jovi",
     "today": "Hoy",
     "closed": "Cerrado",
+    "status.open": "Abierto ahora",
+    "status.until": "hasta las",
+    "status.closed": "Cerrado ahora",
     "time.from": "de",
     "time.to": "a",
 
@@ -131,6 +137,9 @@ export const ui = {
     "nav.skip": "Skip to content",
     "newTab": "(opens in a new tab)",
     "photoCredit": "Photo",
+    "credit.with": "Developed with",
+    "credit.love": "love",
+    "credit.by": "by",
 
     "cta.menu": "See the menu",
     "cta.directions": "Get directions",
@@ -138,6 +147,9 @@ export const ui = {
     "instagram": "Taberna Jovi on Instagram",
     "today": "Today",
     "closed": "Closed",
+    "status.open": "Open now",
+    "status.until": "until",
+    "status.closed": "Closed now",
     "time.from": "from",
     "time.to": "to",
 

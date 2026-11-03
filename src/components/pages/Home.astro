@@ -77,6 +77,19 @@ const ctaArrow = "transition-transform duration-300 group-hover/button:translate
       </div>
       <div class="mx-auto w-full max-w-7xl px-4 pt-24 pb-16 md:px-8 md:pb-24">
         <div class="max-w-3xl">
+          <!-- Open or closed right now; filled client-side in the layout script (Madrid time). -->
+          <p
+            data-hero
+            data-status
+            data-open={t("status.open")}
+            data-until={t("status.until")}
+            data-closed={t("status.closed")}
+            hidden
+            class="group mb-5 inline-flex items-center gap-2.5 rounded-full border border-foreground/30 bg-background/30 py-1.5 pr-4 pl-3.5 text-sm font-medium backdrop-blur-sm data-[state=closed]:text-muted-foreground"
+          >
+            <span aria-hidden="true" class="size-2 rounded-full bg-primary group-data-[state=closed]:bg-muted-foreground/60"></span>
+            <span data-status-text></span>
+          </p>
           <p
             data-hero
             class="mb-6 text-xs tracking-[0.2em] text-primary uppercase"

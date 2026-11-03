@@ -11,7 +11,7 @@ import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/brico
 import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url"
 import { alternatePath, formatHours, getLangFromUrl, getTranslatedPath, getTranslations, withBase } from "@/i18n/utils"
 import Icon from "@/components/icon.astro"
-import { InstagramIcon, Location01Icon } from "@hugeicons/core-free-icons"
+import { ArrowUpRight01Icon, FavouriteIcon, InstagramIcon, Location01Icon } from "@hugeicons/core-free-icons"
 
 interface Props {
   title?: string
@@ -256,6 +256,21 @@ const pageSwap = {
             <Icon icon={InstagramIcon} size={20} strokeWidth={1.5} />
           </a>
         </div>
+        <p class="flex items-center gap-1.5">
+          {t("credit.with")}
+          <Icon icon={FavouriteIcon} size={16} class="fill-current text-primary" />
+          <span class="sr-only">{t("credit.love")}</span>
+          {t("credit.by")}
+          <a
+            href="https://www.kaizencode.es/"
+            target="_blank"
+            rel="noopener"
+            class="-my-3 inline-flex items-center gap-0.5 py-3 font-medium text-foreground transition-colors hover:text-primary"
+          >
+            Kaizencode<span class="sr-only"> {t("newTab")}</span>
+            <Icon icon={ArrowUpRight01Icon} size={14} />
+          </a>
+        </p>
       </div>
     </footer>
 
@@ -263,7 +278,7 @@ const pageSwap = {
       import { gsap } from "gsap"
       import { ScrollTrigger } from "gsap/ScrollTrigger"
       import { onPage } from "@/lib/page"
-      import { openingDay } from "@/lib/site"
+      import { closesAt, openingDay } from "@/lib/site"
 
       gsap.registerPlugin(ScrollTrigger)
 
@@ -299,13 +314,25 @@ const pageSwap = {
 
       onPage(() => {
         // Today's opening hours, in Cuenca's time zone (home hours table and the mobile menu).
-        const today = openingDay(new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })))
+        const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }))
+        const today = openingDay(now)
         document.querySelectorAll<HTMLElement>("[data-days]").forEach((row) => {
           if (row.dataset.days!.split(",").map(Number).includes(today)) {
             row.dataset.today = ""
             row.setAttribute("aria-current", "date")
           }
         })
+
+        // Home hero badge: open now (until when) or closed.
+        // ponytail: set once per page load; a visitor sitting on the page across opening time sees a stale badge.
+        const status = document.querySelector<HTMLElement>("[data-status]")
+        if (status) {
+          const close = closesAt(now)
+          const { open, until, closed } = status.dataset
+          status.dataset.state = close ? "open" : "closed"
+          status.querySelector("[data-status-text]")!.textContent = close ? `${open} · ${until} ${close}` : closed!
+          status.hidden = false
+        }
 
         // Mobile menu.
         const menu = document.querySelector<HTMLElement>("#mobile-menu")!
